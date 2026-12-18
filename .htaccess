@@ -1,0 +1,4 @@
+# Don't serve internal folders or project files over the web
+RedirectMatch 404 /(includes|database|vendor)(/|$)
+RedirectMatch 404 /(composer\.(json|lock)|Dockerfile|docker-compose\.yml|README\.md)$
+RedirectMatch 404 /\.

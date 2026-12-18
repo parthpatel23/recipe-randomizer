@@ -1,0 +1,5 @@
+.git
+vendor
+screenshots
+docker-compose.yml
+Dockerfile

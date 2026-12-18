@@ -1,0 +1,11 @@
+{
+    "name": "parthpatel23/recipe-randomizer",
+    "description": "Smart meal planning and recipe recommendation system in PHP and MySQL.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0",
+        "ext-mysqli": "*",
+        "dompdf/dompdf": "^3.0"
+    }
+}

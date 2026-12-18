@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mariadb:10.4
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: recipe_randomizer
+      MARIADB_USER: recipe
+      MARIADB_PASSWORD: recipe
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./database/demo.sql:/docker-entrypoint-initdb.d/03-demo.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-urecipe", "-precipe"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_USER: recipe
+      DB_PASS: recipe
+      DB_NAME: recipe_randomizer
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
